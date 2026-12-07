@@ -7,9 +7,9 @@ public:
             sort(key.begin(),key.end());
             grouped[key].push_back(words);
         }
-        vector<vector<string>> result;
-        for(auto pair:grouped){
-            result.push_back(pair.second);
+        vector<vector<string>>result;
+        for(pair<string,vector<string>> x:grouped){
+            result.push_back(x.second);
         }
         return result;
     }

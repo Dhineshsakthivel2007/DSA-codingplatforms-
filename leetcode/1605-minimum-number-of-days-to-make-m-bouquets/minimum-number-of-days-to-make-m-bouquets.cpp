@@ -23,6 +23,7 @@ public:
             else adjacent=0;
         }
         if(bouquets>=m){
+            // used >= because the bouquets should be greater or equal to m but not less than m
             res=mid;
             right=mid-1;
         }

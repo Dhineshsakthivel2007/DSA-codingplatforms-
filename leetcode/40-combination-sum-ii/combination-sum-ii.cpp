@@ -11,9 +11,10 @@ public:
         }
         if (sum > target || index >= candidates.size()) {
             return;
+        }
         if (sum + candidates[index] > target) {
-            return;}
-        }   
+            return;
+        }
         if(candidates[index]>target) return;
         current.push_back(candidates[index]);
         backtrack(index+1,res,current,target,candidates);

@@ -14,7 +14,7 @@ public:
         if (sum + candidates[index] > target) {
             return;}
         }   
-        // if(candidates[index]>target) return;
+        if(candidates[index]>target) return;
         current.push_back(candidates[index]);
         backtrack(index+1,res,current,target,candidates);
         current.pop_back();

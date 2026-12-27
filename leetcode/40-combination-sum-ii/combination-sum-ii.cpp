@@ -27,7 +27,6 @@ public:
     vector<vector<int>> combinationSum2(vector<int>& candidates, int target) {
         vector<vector<int>> res;
         vector<int> current;
-        // vector<bool> visited(candidates.size(),false);
         sort(candidates.begin(),candidates.end());
         backtrack(0,res,current,target,candidates);
         return res;

@@ -1,20 +1,20 @@
 class Solution {
 public:
-    void backtrack(vector<int>& nums,vector<int>& current,int index,vector<vector<int>>& res){
-       if(index==nums.size()){
+   void backtrack(int index,vector<vector<int>>& res,vector<int>& nums,vector<int>& current){
+     if(index>=nums.size()){
         res.push_back(current);
         return;
-       }
-       current.push_back(nums[index]);
-       backtrack(nums,current,index+1,res);
-       current.pop_back();
-       backtrack(nums,current,index+1,res);
-    }
+     }
+     current.push_back(nums[index]);
+     backtrack(index+1,res,nums,current);
+     current.pop_back();
+     backtrack(index+1,res,nums,current);
+   }
     vector<vector<int>> subsets(vector<int>& nums) {
+        int index=0;
         vector<vector<int>> res;
         vector<int> current;
-        int index=0;
-        backtrack(nums,current,index,res);
+        backtrack(0,res,nums,current);
         return res;
     }
 };

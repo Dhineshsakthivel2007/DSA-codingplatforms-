@@ -12,9 +12,8 @@ public:
             }
             return;
         }
-        if(index>=nums.size()) return;
+        if(index>=nums.size()) return; // this early pruning reduces the problem that caused like tle because it doesnt explore the unwanted part  
         if(sum>n || nums[index]>n) return;
-        if(current.size()>k) return;
         current.push_back(nums[index]);
         backtrack(index+1,n,k,result,current,nums);
         current.pop_back();
@@ -25,7 +24,7 @@ public:
         vector<vector<int>> result;
         vector<int> current;
         vector<int> nums;
-        for(int i=1;i<=9;i++)
+        for(int i=1;i<=9;i++)  //using 1 to 9 because question says the num are between 1-9 
         {
             nums.push_back(i);
         }
